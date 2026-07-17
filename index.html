@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zeke — Descubre tu Perfil de Inversionista</title>
+<meta name="description" content="Responde un breve cuestionario y descubre tu perfil de inversionista, la asignación de activos recomendada y ejemplos de instrumentos para tu estrategia.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>◆</text></svg>">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<div class="bg-glow bg-glow-1"></div>
+<div class="bg-glow bg-glow-2"></div>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <div class="brand">
+      <span class="brand-mark">◆</span>
+      <span class="brand-name">Zeke</span>
+    </div>
+    <span class="brand-tag">Asesor de perfil de inversión</span>
+  </div>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="wrap hero-inner">
+      <p class="eyebrow">Diagnóstico gratuito · 10 preguntas · 2 minutos</p>
+      <h1>Descubre tu <span class="accent">perfil de inversionista</span><br>y cómo distribuir tu dinero</h1>
+      <p class="hero-sub">
+        Responde un cuestionario breve sobre tus metas, tu horizonte de tiempo y tu tolerancia al riesgo.
+        Al final recibirás un perfil personalizado, un porcentaje de asignación sugerido por clase de activo
+        y ejemplos de instrumentos para cada una.
+      </p>
+      <button class="btn btn-primary btn-lg" id="start-btn">Comenzar diagnóstico</button>
+
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <span class="hero-stat-num">10</span>
+          <span class="hero-stat-label">preguntas clave</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-num">5</span>
+          <span class="hero-stat-label">perfiles de riesgo</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-num">100%</span>
+          <span class="hero-stat-label">privado, no se guarda nada</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section class="quiz-section" id="quiz-section">
+    <div class="wrap wrap-narrow">
+      <div class="quiz-card" id="quiz-card">
+
+        <div class="quiz-progress">
+          <div class="quiz-progress-top">
+            <span id="quiz-step-label">Pregunta 1 de 10</span>
+            <span id="quiz-percent-label">10%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+
+        <div class="quiz-body" id="quiz-body">
+          <!-- questions injected by JS -->
+        </div>
+
+        <div class="quiz-nav">
+          <button class="btn btn-ghost" id="back-btn">Atrás</button>
+          <button class="btn btn-primary" id="next-btn" disabled>Siguiente</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section class="results-section" id="results-section" hidden>
+    <div class="wrap">
+
+      <div class="result-header">
+        <p class="eyebrow" id="result-eyebrow">Tu resultado</p>
+        <h2 id="result-title">Perfil Moderado</h2>
+        <p class="result-desc" id="result-desc">Descripción del perfil.</p>
+
+        <div class="risk-gauge">
+          <div class="risk-gauge-labels">
+            <span>Conservador</span>
+            <span>Agresivo</span>
+          </div>
+          <div class="risk-gauge-track">
+            <div class="risk-gauge-fill" id="risk-gauge-fill"></div>
+            <div class="risk-gauge-marker" id="risk-gauge-marker"></div>
+          </div>
+          <p class="risk-gauge-score">Puntaje: <strong id="risk-score-text">0</strong> / 50</p>
+        </div>
+      </div>
+
+      <div class="result-grid">
+        <div class="chart-card">
+          <h3>Asignación de portafolio sugerida</h3>
+          <div class="donut-wrap">
+            <svg viewBox="0 0 200 200" class="donut-chart" id="donut-chart" role="img" aria-label="Distribución de activos recomendada">
+              <circle class="donut-bg" cx="100" cy="100" r="80"></circle>
+              <circle class="donut-seg" id="seg-rv" cx="100" cy="100" r="80"></circle>
+              <circle class="donut-seg" id="seg-rf" cx="100" cy="100" r="80"></circle>
+              <circle class="donut-seg" id="seg-alt" cx="100" cy="100" r="80"></circle>
+              <circle class="donut-seg" id="seg-cash" cx="100" cy="100" r="80"></circle>
+            </svg>
+            <div class="donut-center">
+              <span class="donut-center-label">Perfil</span>
+              <span class="donut-center-value" id="donut-center-value">Moderado</span>
+            </div>
+          </div>
+          <ul class="legend" id="legend"></ul>
+        </div>
+
+        <div class="alloc-cards" id="alloc-cards">
+          <!-- filled by JS: one card per asset class with instruments -->
+        </div>
+      </div>
+
+      <div class="disclaimer">
+        <strong>Aviso importante:</strong> este cuestionario es una herramienta educativa e ilustrativa.
+        No constituye asesoría financiera personalizada, ni una recomendación de compra o venta de ningún
+        instrumento. Las empresas, fondos y porcentajes mostrados son ejemplos genéricos para fines
+        didácticos. Antes de invertir, consulta con un asesor financiero certificado y considera tu
+        situación particular, impuestos y regulación local.
+      </div>
+
+      <div class="result-actions">
+        <button class="btn btn-ghost" id="retake-btn">Repetir cuestionario</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>© <span id="year"></span> Zeke — Herramienta educativa de perfil de inversión. No es asesoría financiera.</p>
+  </div>
+</footer>
+
+<script src="js/app.js"></script>
+</body>
+</html>
